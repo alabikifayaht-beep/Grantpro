@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrantPro by Kiffy — AI Grant Proposal Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0c08;
+    --cream: #f7f3eb;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --rust: #b85c2a;
+    --sage: #4a6741;
+    --paper: #faf7f2;
+    --muted: #7a7060;
+    --border: #e0d8cc;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: ‘DM Sans’, sans-serif;
+background: var(–cream);
+color: var(–ink);
+min-height: 100vh;
+}
+
+/* HERO */
+.hero {
+background: var(–ink);
+padding: 60px 32px 48px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+
+.hero::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.12) 0%, transparent 60%),
+radial-gradient(ellipse at 70% 20%, rgba(184,92,42,0.08) 0%, transparent 50%);
+}
+
+.hero-badge {
+display: inline-block;
+background: rgba(201,168,76,0.15);
+border: 1px solid rgba(201,168,76,0.3);
+color: var(–gold);
+font-size: 11px;
+font-weight: 600;
+letter-spacing: 2px;
+text-transform: uppercase;
+padding: 6px 16px;
+border-radius: 20px;
+margin-bottom: 24px;
+position: relative;
+}
+
+.hero h1 {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(36px, 7vw, 64px);
+font-weight: 900;
+color: var(–cream);
+line-height: 1.1;
+position: relative;
+margin-bottom: 16px;
+}
+
+.hero h1 span {
+color: var(–gold);
+}
+
+.hero p {
+color: rgba(247,243,235,0.6);
+font-size: 16px;
+max-width: 480px;
+margin: 0 auto;
+line-height: 1.6;
+position: relative;
+}
+
+.hero-divider {
+width: 60px;
+height: 2px;
+background: var(–gold);
+margin: 24px auto 0;
+position: relative;
+}
+
+/* PROGRESS */
+.progress-wrap {
+background: var(–paper);
+border-bottom: 1px solid var(–border);
+padding: 16px 32px;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+flex-wrap: wrap;
+}
+
+.step-pill {
+display: flex;
+align-items: center;
+gap: 6px;
+font-size: 12px;
+font-weight: 500;
+color: var(–muted);
+padding: 6px 12px;
+border-radius: 20px;
+border: 1px solid var(–border);
+transition: all 0.3s;
+}
+
+.step-pill.active {
+background: var(–gold);
+color: var(–ink);
+border-color: var(–gold);
+font-weight: 600;
+}
+
+.step-pill.done {
+background: var(–sage);
+color: white;
+border-color: var(–sage);
+}
+
+.step-pill .num {
+width: 18px;
+height: 18px;
+border-radius: 50%;
+background: currentColor;
+color: white;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 10px;
+font-weight: 700;
+flex-shrink: 0;
+}
+
+.step-pill.active .num { background: var(–ink); color: var(–gold); }
+.step-pill.done .num { background: white; color: var(–sage); }
+
+.step-connector {
+width: 20px;
+height: 1px;
+background: var(–border);
+}
+
+/* MAIN */
+.main {
+max-width: 720px;
+margin: 0 auto;
+padding: 40px 24px 80px;
+}
+
+/* SECTION */
+.section {
+display: none;
+animation: fadeUp 0.4s ease;
+}
+
+.section.active { display: block; }
+
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(16px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+margin-bottom: 32px;
+}
+
+.section-label {
+font-size: 11px;
+font-weight: 600;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 8px;
+}
+
+.section-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 28px;
+font-weight: 700;
+color: var(–ink);
+line-height: 1.2;
+margin-bottom: 8px;
+}
+
+.section-desc {
+font-size: 14px;
+color: var(–muted);
+line-height: 1.6;
+}
+
+/* FORM */
+.field-group {
+margin-bottom: 24px;
+}
+
+label {
+display: block;
+font-size: 13px;
+font-weight: 600;
+color: var(–ink);
+margin-bottom: 8px;
+letter-spacing: 0.3px;
+}
+
+label .hint {
+font-weight: 400;
+color: var(–muted);
+font-size: 12px;
+margin-left: 6px;
+}
+
+input[type=“text”],
+input[type=“number”],
+select,
+textarea {
+width: 100%;
+background: var(–paper);
+border: 1.5px solid var(–border);
+border-radius: 8px;
+padding: 12px 16px;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 14px;
+color: var(–ink);
+transition: border-color 0.2s, box-shadow 0.2s;
+outline: none;
+resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+border-color: var(–gold);
+box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+}
+
+textarea { min-height: 100px; line-height: 1.6; }
+
+.two-col {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 16px;
+}
+
+@media (max-width: 540px) { .two-col { grid-template-columns: 1fr; } }
+
+/* BUTTONS */
+.btn-row {
+display: flex;
+gap: 12px;
+margin-top: 36px;
+flex-wrap: wrap;
+}
+
+.btn {
+padding: 14px 28px;
+border-radius: 8px;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 14px;
+font-weight: 600;
+cursor: pointer;
+border: none;
+transition: all 0.2s;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.btn-primary {
+background: var(–ink);
+color: var(–cream);
+flex: 1;
+justify-content: center;
+}
+
+.btn-primary:hover { background: #2a2820; transform: translateY(-1px); }
+
+.btn-secondary {
+background: transparent;
+color: var(–muted);
+border: 1.5px solid var(–border);
+}
+
+.btn-secondary:hover { border-color: var(–muted); color: var(–ink); }
+
+.btn-gold {
+background: var(–gold);
+color: var(–ink);
+flex: 1;
+justify-content: center;
+font-size: 15px;
+padding: 16px 32px;
+}
+
+.btn-gold:hover { background: #b8943e; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(201,168,76,0.3); }
+
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+
+/* NOTICE */
+.notice {
+background: rgba(74,103,65,0.08);
+border: 1px solid rgba(74,103,65,0.2);
+border-radius: 8px;
+padding: 14px 16px;
+font-size: 13px;
+color: var(–sage);
+line-height: 1.6;
+margin-bottom: 24px;
+display: flex;
+gap: 10px;
+}
+
+.notice-icon { flex-shrink: 0; font-size: 16px; }
+
+/* LOADING */
+.loading-wrap {
+text-align: center;
+padding: 60px 20px;
+}
+
+.spinner {
+width: 48px;
+height: 48px;
+border: 3px solid var(–border);
+border-top-color: var(–gold);
+border-radius: 50%;
+animation: spin 0.8s linear infinite;
+margin: 0 auto 20px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-text {
+font-family: ‘Playfair Display’, serif;
+font-size: 20px;
+color: var(–ink);
+margin-bottom: 8px;
+}
+
+.loading-sub {
+font-size: 13px;
+color: var(–muted);
+}
+
+.loading-steps {
+margin-top: 24px;
+display: flex;
+flex-direction: column;
+gap: 8px;
+max-width: 280px;
+margin-left: auto;
+margin-right: auto;
+}
+
+.loading-step {
+font-size: 12px;
+color: var(–muted);
+display: flex;
+align-items: center;
+gap: 8px;
+opacity: 0;
+animation: fadeIn 0.4s ease forwards;
+}
+
+.loading-step:nth-child(1) { animation-delay: 0.3s; }
+.loading-step:nth-child(2) { animation-delay: 1.2s; }
+.loading-step:nth-child(3) { animation-delay: 2.4s; }
+.loading-step:nth-child(4) { animation-delay: 3.6s; }
+
+@keyframes fadeIn { to { opacity: 1; } }
+
+.loading-dot {
+width: 6px;
+height: 6px;
+border-radius: 50%;
+background: var(–gold);
+flex-shrink: 0;
+}
+
+/* OUTPUT */
+.output-header {
+background: var(–ink);
+border-radius: 12px 12px 0 0;
+padding: 20px 24px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 12px;
+}
+
+.output-title {
+font-family: ‘Playfair Display’, serif;
+color: var(–cream);
+font-size: 18px;
+font-weight: 700;
+}
+
+.output-actions {
+display: flex;
+gap: 8px;
+}
+
+.btn-sm {
+padding: 8px 16px;
+font-size: 12px;
+border-radius: 6px;
+font-weight: 600;
+cursor: pointer;
+border: none;
+font-family: ‘DM Sans’, sans-serif;
+transition: all 0.2s;
+}
+
+.btn-copy {
+background: rgba(201,168,76,0.2);
+color: var(–gold);
+border: 1px solid rgba(201,168,76,0.3);
+}
+
+.btn-copy:hover { background: var(–gold); color: var(–ink); }
+
+.btn-restart {
+background: rgba(247,243,235,0.1);
+color: var(–cream);
+border: 1px solid rgba(247,243,235,0.2);
+}
+
+.btn-restart:hover { background: rgba(247,243,235,0.2); }
+
+.output-body {
+background: var(–paper);
+border: 1.5px solid var(–border);
+border-top: none;
+border-radius: 0 0 12px 12px;
+padding: 32px;
+}
+
+#proposalOutput {
+font-size: 14px;
+line-height: 1.8;
+color: var(–ink);
+white-space: pre-wrap;
+font-family: ‘DM Sans’, sans-serif;
+}
+
+#proposalOutput h1, #proposalOutput h2, #proposalOutput h3 {
+font-family: ‘Playfair Display’, serif;
+margin: 24px 0 12px;
+color: var(–ink);
+}
+
+#proposalOutput h1 { font-size: 22px; border-bottom: 2px solid var(–gold); padding-bottom: 8px; }
+#proposalOutput h2 { font-size: 18px; color: var(–rust); }
+#proposalOutput h3 { font-size: 15px; }
+
+.disclaimer {
+margin-top: 24px;
+padding: 16px;
+background: rgba(201,168,76,0.08);
+border: 1px solid rgba(201,168,76,0.2);
+border-radius: 8px;
+font-size: 12px;
+color: var(–muted);
+line-height: 1.6;
+}
+
+.disclaimer strong { color: var(–gold); }
+
+/* ERROR */
+.error-box {
+background: rgba(184,92,42,0.08);
+border: 1px solid rgba(184,92,42,0.25);
+border-radius: 8px;
+padding: 16px;
+font-size: 13px;
+color: var(–rust);
+margin-top: 16px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">✦ AI-Powered Tool by Kafayat Alabi</div>
+  <h1>Grant<span>Pro</span></h1>
+  <p>Turn your project idea into a compelling grant proposal in minutes. Built for NGOs, nonprofits, and social sector professionals across Africa.</p>
+  <div class="hero-divider"></div>
+</div>
+
+<div class="progress-wrap" id="progressBar">
+  <div class="step-pill active" id="pill-1"><span class="num">1</span> Organization</div>
+  <div class="step-connector"></div>
+  <div class="step-pill" id="pill-2"><span class="num">2</span> Project</div>
+  <div class="step-connector"></div>
+  <div class="step-pill" id="pill-3"><span class="num">3</span> Budget & Impact</div>
+  <div class="step-connector"></div>
+  <div class="step-pill" id="pill-4"><span class="num">4</span> Funder</div>
+  <div class="step-connector"></div>
+  <div class="step-pill" id="pill-5"><span class="num">5</span> Proposal</div>
+</div>
+
+<div class="main">
+
+  <!-- STEP 1 -->
+
+  <div class="section active" id="step1">
+    <div class="section-header">
+      <div class="section-label">Step 1 of 4</div>
+      <div class="section-title">Tell us about your organization</div>
+      <div class="section-desc">This forms the foundation of your proposal. Be specific — funders want to know who they're trusting.</div>
+    </div>
+
+```
+<div class="field-group">
+  <label>Organization Name <span class="hint">*required</span></label>
+  <input type="text" id="orgName" placeholder="e.g. Bright Futures Initiative Nigeria">
+</div>
+
+<div class="two-col">
+  <div class="field-group">
+    <label>Organization Type</label>
+    <select id="orgType">
+      <option value="">Select type</option>
+      <option>Registered NGO</option>
+      <option>Community-Based Organization (CBO)</option>
+      <option>Faith-Based Organization</option>
+      <option>Social Enterprise</option>
+      <option>Youth Group</option>
+      <option>Women's Group</option>
+      <option>Health Organization</option>
+      <option>Research Institution</option>
+    </select>
+  </div>
+  <div class="field-group">
+    <label>Years of Operation</label>
+    <input type="number" id="orgYears" placeholder="e.g. 5" min="0">
+  </div>
+</div>
+
+<div class="field-group">
+  <label>Location <span class="hint">State / Country</span></label>
+  <input type="text" id="orgLocation" placeholder="e.g. Lagos, Nigeria">
+</div>
+
+<div class="field-group">
+  <label>Brief Organization Description <span class="hint">2–3 sentences</span></label>
+  <textarea id="orgDesc" placeholder="What does your organization do? Who do you serve? What is your mission?"></textarea>
+</div>
+
+<div class="field-group">
+  <label>Key Past Achievements <span class="hint">optional but powerful</span></label>
+  <textarea id="orgAchievements" placeholder="e.g. Provided psychosocial support to 500+ patients, secured ₦2M in donor funding, partnered with Lions Club to build caregiver facility..."></textarea>
+</div>
+
+<div class="btn-row">
+  <button class="btn btn-primary" onclick="goToStep(2)">Next — Project Details →</button>
+</div>
+```
+
+  </div>
+
+  <!-- STEP 2 -->
+
+  <div class="section" id="step2">
+    <div class="section-header">
+      <div class="section-label">Step 2 of 4</div>
+      <div class="section-title">Describe your project</div>
+      <div class="section-desc">The heart of your proposal. Be clear about the problem you're solving and what you plan to do about it.</div>
+    </div>
+
+```
+<div class="field-group">
+  <label>Project Title <span class="hint">*required</span></label>
+  <input type="text" id="projectTitle" placeholder="e.g. Community Mental Health Support Programme for Adolescents in Lagos">
+</div>
+
+<div class="field-group">
+  <label>Problem Statement <span class="hint">What problem does this project address?</span></label>
+  <textarea id="problemStatement" placeholder="Describe the issue in the community. Include any data or evidence if you have it. e.g. 1 in 4 adolescents in Lagos communities show signs of depression with no access to mental health support..."></textarea>
+</div>
+
+<div class="field-group">
+  <label>Project Goal <span class="hint">The big-picture outcome</span></label>
+  <input type="text" id="projectGoal" placeholder="e.g. To improve mental health outcomes for 1,000 adolescents in underserved Lagos communities">
+</div>
+
+<div class="field-group">
+  <label>Key Objectives <span class="hint">List 3–4 specific objectives</span></label>
+  <textarea id="projectObjectives" placeholder="1. Train 20 community health workers in basic mental health first aid&#10;2. Conduct 50 group therapy sessions&#10;3. Establish 3 safe spaces for youth in target communities&#10;4. Distribute mental health resource packs to 1,000 households"></textarea>
+</div>
+
+<div class="two-col">
+  <div class="field-group">
+    <label>Target Beneficiaries</label>
+    <input type="text" id="targetGroup" placeholder="e.g. Adolescents aged 10–18">
+  </div>
+  <div class="field-group">
+    <label>Number of Beneficiaries</label>
+    <input type="number" id="beneficiaryCount" placeholder="e.g. 1000">
+  </div>
+</div>
+
+<div class="field-group">
+  <label>Project Duration</label>
+  <select id="projectDuration">
+    <option value="">Select duration</option>
+    <option>3 months</option>
+    <option>6 months</option>
+    <option>12 months</option>
+    <option>18 months</option>
+    <option>2 years</option>
+    <option>3 years</option>
+  </select>
+</div>
+
+<div class="field-group">
+  <label>Project Location</label>
+  <input type="text" id="projectLocation" placeholder="e.g. Ajegunle, Mushin, and Oshodi communities in Lagos State">
+</div>
+
+<div class="btn-row">
+  <button class="btn btn-secondary" onclick="goToStep(1)">← Back</button>
+  <button class="btn btn-primary" onclick="goToStep(3)">Next — Budget & Impact →</button>
+</div>
+```
+
+  </div>
+
+  <!-- STEP 3 -->
+
+  <div class="section" id="step3">
+    <div class="section-header">
+      <div class="section-label">Step 3 of 4</div>
+      <div class="section-title">Budget & expected impact</div>
+      <div class="section-desc">Funders want to know their money will be used wisely and that results can be measured.</div>
+    </div>
+
+```
+<div class="two-col">
+  <div class="field-group">
+    <label>Total Budget Requested</label>
+    <input type="text" id="budgetTotal" placeholder="e.g. $50,000 or ₦25,000,000">
+  </div>
+  <div class="field-group">
+    <label>Currency</label>
+    <select id="currency">
+      <option value="USD ($)">USD ($)</option>
+      <option value="NGN (₦)">NGN (₦)</option>
+      <option value="GBP (£)">GBP (£)</option>
+      <option value="EUR (€)">EUR (€)</option>
+    </select>
+  </div>
+</div>
+
+<div class="field-group">
+  <label>Budget Breakdown <span class="hint">Key line items</span></label>
+  <textarea id="budgetBreakdown" placeholder="Personnel: $20,000&#10;Training materials: $8,000&#10;Community outreach: $10,000&#10;Equipment: $7,000&#10;Monitoring & evaluation: $5,000"></textarea>
+</div>
+
+<div class="field-group">
+  <label>Co-funding / Existing Resources <span class="hint">optional</span></label>
+  <input type="text" id="coFunding" placeholder="e.g. Organization contributing $5,000 in staff time + office space">
+</div>
+
+<div class="field-group">
+  <label>Expected Outcomes <span class="hint">What will change because of this project?</span></label>
+  <textarea id="outcomes" placeholder="e.g. 80% of trained health workers demonstrate improved knowledge of mental health&#10;70% of adolescents report reduced symptoms of anxiety&#10;3 sustainable community safe spaces established"></textarea>
+</div>
+
+<div class="field-group">
+  <label>Monitoring & Evaluation Approach <span class="hint">How will you measure success?</span></label>
+  <textarea id="monitoring" placeholder="e.g. Pre- and post-training assessments, monthly data collection, focus group discussions with beneficiaries, quarterly progress reports to funder..."></textarea>
+</div>
+
+<div class="field-group">
+  <label>Sustainability Plan <span class="hint">How will the project continue after funding ends?</span></label>
+  <textarea id="sustainability" placeholder="e.g. Community health workers will continue providing services through existing health facilities. We plan to secure government endorsement and local donor support..."></textarea>
+</div>
+
+<div class="btn-row">
+  <button class="btn btn-secondary" onclick="goToStep(2)">← Back</button>
+  <button class="btn btn-primary" onclick="goToStep(4)">Next — Funder Details →</button>
+</div>
+```
+
+  </div>
+
+  <!-- STEP 4 -->
+
+  <div class="section" id="step4">
+    <div class="section-header">
+      <div class="section-label">Step 4 of 4</div>
+      <div class="section-title">Who are you applying to?</div>
+      <div class="section-desc">Tailoring your proposal to the funder dramatically improves your chances.</div>
+    </div>
+
+```
+<div class="field-group">
+  <label>Funder / Donor Name <span class="hint">optional</span></label>
+  <input type="text" id="funderName" placeholder="e.g. Ford Foundation, USAID, EU, MacArthur Foundation">
+</div>
+
+<div class="field-group">
+  <label>Funder Focus Area</label>
+  <select id="funderFocus">
+    <option value="">Select focus</option>
+    <option>Health & Wellbeing</option>
+    <option>Education</option>
+    <option>Women & Girls Empowerment</option>
+    <option>Youth Development</option>
+    <option>Food Security & Livelihoods</option>
+    <option>Environment & Climate</option>
+    <option>Human Rights & Advocacy</option>
+    <option>Economic Empowerment</option>
+    <option>WASH (Water, Sanitation & Hygiene)</option>
+    <option>General / Not specified</option>
+  </select>
+</div>
+
+<div class="field-group">
+  <label>Proposal Tone</label>
+  <select id="proposalTone">
+    <option value="professional and compelling">Professional & Compelling</option>
+    <option value="academic and evidence-based">Academic & Evidence-Based</option>
+    <option value="community-centered and grassroots">Community-Centered & Grassroots</option>
+    <option value="urgent and advocacy-driven">Urgent & Advocacy-Driven</option>
+  </select>
+</div>
+
+<div class="field-group">
+  <label>Any Specific Requirements or Notes <span class="hint">optional</span></label>
+  <textarea id="specialNotes" placeholder="e.g. Funder requires gender-sensitive approach. Must align with SDG 3. Character limit of 5000 words..."></textarea>
+</div>
+
+<div class="notice">
+  <span class="notice-icon">✦</span>
+  <span>Your proposal will be generated based on everything you've shared. It is a <strong>strong first draft</strong> — review it carefully, personalize it in your own voice, and adapt it before submitting to a funder.</span>
+</div>
+
+<div class="btn-row">
+  <button class="btn btn-secondary" onclick="goToStep(3)">← Back</button>
+  <button class="btn btn-gold" onclick="generateProposal()" id="generateBtn">✦ Generate My Proposal</button>
+</div>
+
+<div id="errorBox" class="error-box" style="display:none;"></div>
+```
+
+  </div>
+
+  <!-- LOADING -->
+
+  <div class="section" id="stepLoading">
+    <div class="loading-wrap">
+      <div class="spinner"></div>
+      <div class="loading-text">Crafting your proposal...</div>
+      <div class="loading-sub">This takes about 20–30 seconds</div>
+      <div class="loading-steps">
+        <div class="loading-step"><div class="loading-dot"></div> Analyzing your organization profile</div>
+        <div class="loading-step"><div class="loading-dot"></div> Structuring your problem statement</div>
+        <div class="loading-step"><div class="loading-dot"></div> Building objectives and outcomes</div>
+        <div class="loading-step"><div class="loading-dot"></div> Writing your full proposal draft</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OUTPUT -->
+
+  <div class="section" id="stepOutput">
+    <div class="section-header">
+      <div class="section-label">✦ Your Proposal is Ready</div>
+      <div class="section-title">Review, personalize, and submit.</div>
+      <div class="section-desc">Read through carefully. Adjust any section that doesn't sound like your organization's voice before submitting.</div>
+    </div>
+
+```
+<div class="output-header">
+  <div class="output-title">📄 Grant Proposal Draft — GrantPro by Kiffy</div>
+  <div class="output-actions">
+    <button class="btn-sm btn-copy" onclick="copyProposal()">⎘ Copy All</button>
+    <button class="btn-sm btn-restart" onclick="restart()">↺ Start Over</button>
+  </div>
+</div>
+<div class="output-body">
+  <div id="proposalOutput"></div>
+  <div class="disclaimer">
+    <strong>Important:</strong> This is an AI-generated first draft. Review every section, verify all figures, and rewrite in your organization's authentic voice before submission. Strong proposals are always personalized — this tool gives you the structure and language to start strong.
+  </div>
+</div>
+
+<div class="btn-row" style="margin-top: 24px;">
+  <button class="btn btn-secondary" onclick="copyProposal()">⎘ Copy Proposal</button>
+  <button class="btn btn-primary" onclick="restart()">↺ Build Another Proposal</button>
+</div>
+```
+
+  </div>
+
+  <div style="text-align:center; padding: 32px 24px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); margin-top: 40px;">
+    Built by <strong style="color: var(--gold);">Kafayat Alabi</strong> · GrantPro by Kiffy · All rights reserved
+  </div>
+
+</div>
+
+<script>
+let currentStep = 1;
+
+function goToStep(step) {
+  // Validate step 1
+  if (step === 2) {
+    const orgName = document.getElementById('orgName').value.trim();
+    if (!orgName) { alert('Please enter your organization name to continue.'); return; }
+  }
+  // Validate step 2
+  if (step === 3) {
+    const projectTitle = document.getElementById('projectTitle').value.trim();
+    if (!projectTitle) { alert('Please enter a project title to continue.'); return; }
+  }
+
+  document.getElementById('step' + currentStep).classList.remove('active');
+  currentStep = step;
+  document.getElementById('step' + step).classList.add('active');
+  updateProgress(step);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress(step) {
+  for (let i = 1; i <= 5; i++) {
+    const pill = document.getElementById('pill-' + i);
+    pill.classList.remove('active', 'done');
+    if (i < step) pill.classList.add('done');
+    else if (i === step) pill.classList.add('active');
+  }
+}
+
+function getValue(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+
+async function generateProposal() {
+  const btn = document.getElementById('generateBtn');
+  const errorBox = document.getElementById('errorBox');
+  errorBox.style.display = 'none';
+  btn.disabled = true;
+
+  // Collect all data
+  const data = {
+    orgName: getValue('orgName'),
+    orgType: getValue('orgType'),
+    orgYears: getValue('orgYears'),
+    orgLocation: getValue('orgLocation'),
+    orgDesc: getValue('orgDesc'),
+    orgAchievements: getValue('orgAchievements'),
+    projectTitle: getValue('projectTitle'),
+    problemStatement: getValue('problemStatement'),
+    projectGoal: getValue('projectGoal'),
+    projectObjectives: getValue('projectObjectives'),
+    targetGroup: getValue('targetGroup'),
+    beneficiaryCount: getValue('beneficiaryCount'),
+    projectDuration: getValue('projectDuration'),
+    projectLocation: getValue('projectLocation'),
+    budgetTotal: getValue('budgetTotal'),
+    currency: getValue('currency'),
+    budgetBreakdown: getValue('budgetBreakdown'),
+    coFunding: getValue('coFunding'),
+    outcomes: getValue('outcomes'),
+    monitoring: getValue('monitoring'),
+    sustainability: getValue('sustainability'),
+    funderName: getValue('funderName'),
+    funderFocus: getValue('funderFocus'),
+    proposalTone: getValue('proposalTone'),
+    specialNotes: getValue('specialNotes'),
+  };
+
+  // Show loading
+  document.getElementById('step4').classList.remove('active');
+  document.getElementById('stepLoading').classList.add('active');
+  updateProgress(5);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  const prompt = `You are an expert grant writer with 15+ years of experience writing successful proposals for NGOs and nonprofits in Africa and globally. Write a complete, compelling, ${data.proposalTone} grant proposal using the information provided below.
+
+ORGANIZATION DETAILS:
+- Name: ${data.orgName}
+- Type: ${data.orgType || 'NGO'}
+- Years operating: ${data.orgYears || 'Not specified'}
+- Location: ${data.orgLocation || 'Nigeria'}
+- Description: ${data.orgDesc || 'Not provided'}
+- Key achievements: ${data.orgAchievements || 'Not provided'}
+
+PROJECT DETAILS:
+- Title: ${data.projectTitle}
+- Problem: ${data.problemStatement || 'Not provided'}
+- Goal: ${data.projectGoal || 'Not provided'}
+- Objectives: ${data.projectObjectives || 'Not provided'}
+- Target group: ${data.targetGroup || 'Not specified'}
+- Number of beneficiaries: ${data.beneficiaryCount || 'Not specified'}
+- Duration: ${data.projectDuration || 'Not specified'}
+- Location: ${data.projectLocation || data.orgLocation || 'Nigeria'}
+
+BUDGET & IMPACT:
+- Total budget: ${data.budgetTotal || 'Not specified'} ${data.currency}
+- Budget breakdown: ${data.budgetBreakdown || 'Not provided'}
+- Co-funding: ${data.coFunding || 'None specified'}
+- Expected outcomes: ${data.outcomes || 'Not provided'}
+- M&E approach: ${data.monitoring || 'Not provided'}
+- Sustainability: ${data.sustainability || 'Not provided'}
+
+FUNDER:
+- Funder name: ${data.funderName || 'Not specified'}
+- Focus area: ${data.funderFocus || 'General'}
+- Special requirements: ${data.specialNotes || 'None'}
+
+Write a COMPLETE grant proposal with ALL of the following sections clearly labeled with headings:
+
+1. COVER PAGE (organization name, project title, funder name if available, date, contact info placeholder)
+2. EXECUTIVE SUMMARY (compelling 1-page overview)
+3. ORGANIZATIONAL BACKGROUND (who you are, track record, credibility)
+4. PROBLEM STATEMENT (evidence-based, data-driven where possible)
+5. PROJECT DESCRIPTION (goals, objectives, activities, implementation approach)
+6. TARGET BENEFICIARIES (who, how many, selection criteria)
+7. BUDGET OVERVIEW (narrative budget justification)
+8. EXPECTED OUTCOMES AND INDICATORS (SMART outcomes with measurable indicators)
+9. MONITORING AND EVALUATION PLAN
+10. SUSTAINABILITY PLAN
+11. CONCLUSION (strong closing argument for funding)
+
+Write in a ${data.proposalTone} tone. Make it compelling, specific, and professional. Use the actual details provided — don't use generic filler. Where details weren't provided, write intelligent, realistic content based on what was shared. Format with clear section headings using markdown (## for main sections).`;
+
+  try {
+    const GEMINI_API_KEY = 'AIzaSyCEoIfVp4yWJHNPi7ZkQvXfmOzCAYKSMbo';
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { maxOutputTokens: 4000, temperature: 0.7 }
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) throw new Error(result.error?.message || 'Generation failed');
+
+    const text = result.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    if (!text) throw new Error('No response received. Please try again.');
+    displayProposal(text);
+
+  } catch (err) {
+    document.getElementById('stepLoading').classList.remove('active');
+    document.getElementById('step4').classList.add('active');
+    updateProgress(4);
+    errorBox.style.display = 'block';
+    errorBox.textContent = 'Something went wrong: ' + err.message + '. Please try again.';
+    btn.disabled = false;
+  }
+}
+
+function displayProposal(text) {
+  document.getElementById('stepLoading').classList.remove('active');
+  document.getElementById('stepOutput').classList.add('active');
+  updateProgress(5);
+
+  // Simple markdown to HTML
+  const html = text
+    .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+    .replace(/^# (.+)$/gm, '<h1>$1</h1>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/\n\n/g, '<br><br>')
+    .replace(/\n/g, '<br>');
+
+  document.getElementById('proposalOutput').innerHTML = html;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function copyProposal() {
+  const text = document.getElementById('proposalOutput').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.btn-copy');
+    const original = btn.textContent;
+    btn.textContent = '✓ Copied!';
+    btn.style.background = 'var(--sage)';
+    btn.style.color = 'white';
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 2000);
+  }).catch(() => {
+    alert('Could not auto-copy. Please select all text in the proposal and copy manually.');
+  });
+}
+
+function restart() {
+  document.getElementById('stepOutput').classList.remove('active');
+  currentStep = 1;
+  document.getElementById('step1').classList.add('active');
+  updateProgress(1);
+
+  // Clear all fields
+  const inputs = document.querySelectorAll('input, textarea, select');
+  inputs.forEach(el => { if (el.tagName !== 'SELECT') el.value = ''; else el.selectedIndex = 0; });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
